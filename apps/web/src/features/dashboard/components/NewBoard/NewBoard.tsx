@@ -59,7 +59,7 @@ const NewBoard = () => {
 
   return (
     <>
-      <article onClick={(e) => e.stopPropagation()}>
+      <article className={styles.article}>
         <ViewContainer>
           <h3 className={styles.title}>Add New Board</h3>
 

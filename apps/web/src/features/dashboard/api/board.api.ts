@@ -37,7 +37,7 @@ export const boardApi = api.injectEndpoints({
         return {
           url: 'board/add-column',
           method: 'POST',
-          body: { payload },
+          body: payload,
         };
       },
       invalidatesTags: ['Board'],

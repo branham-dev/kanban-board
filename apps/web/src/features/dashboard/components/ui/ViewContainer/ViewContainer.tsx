@@ -5,7 +5,11 @@ type ViewContainerProps = {
 };
 
 const ViewContainer = ({ children }: ViewContainerProps) => {
-  return <article className={styles.viewContainer}>{children}</article>;
+  return (
+    <article onClick={(e) => e.stopPropagation()} className={styles.viewContainer}>
+      {children}
+    </article>
+  );
 };
 
 export default ViewContainer;

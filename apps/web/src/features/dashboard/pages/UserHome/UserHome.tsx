@@ -52,11 +52,11 @@ const UserHome = () => {
     return <p>Loading...</p>;
   }
 
-  if (!board) {
-    return null;
-  }
+  // if (!board) {
+  //   return null;
+  // }
 
-  const isEmpty = board.columns.length === 0;
+  const isEmpty = board?.columns.length === 0;
 
   const handleDeleteBoard = async (data: BoardItem) => {
     if (!boards || !boardId) return;
@@ -84,7 +84,7 @@ const UserHome = () => {
     }
   };
 
-  if (!currentBoard) return null;
+  // if (!currentBoard) return null;
 
   return (
     <main className={styles.main}>
@@ -97,7 +97,7 @@ const UserHome = () => {
         </div>
       ) : (
         <div className={styles.columnContainer}>
-          {board.columns.map((column) => {
+          {board?.columns.map((column) => {
             const isColumnEmpty = column.tasks.length === 0;
             return (
               <section key={column.id} className={styles.column}>
@@ -136,7 +136,7 @@ const UserHome = () => {
 
       {activeModal === 'taskView' && selectedTask && (
         <Modal onClick={closeModal}>
-          <TaskView task={selectedTask} columns={board.columns} />
+          <TaskView task={selectedTask} columns={board?.columns} />
         </Modal>
       )}
       {activeModal === 'newColumn' && (
@@ -149,7 +149,7 @@ const UserHome = () => {
           <NewBoard />
         </Modal>
       )}
-      {activeModal === 'deleteBoard' && (
+      {activeModal === 'deleteBoard' && currentBoard && (
         <Modal onClick={closeModal}>
           <ViewContainer>
             <div onClick={(e) => e.stopPropagation()} className={styles.deleteModal}>

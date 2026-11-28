@@ -7,7 +7,7 @@ import clsx from 'clsx';
 
 type TaskViewProps = {
   task: Task;
-  columns: Column[];
+  columns: Column[] | undefined;
 };
 
 const TaskView = ({ task, columns }: TaskViewProps) => {
@@ -17,7 +17,7 @@ const TaskView = ({ task, columns }: TaskViewProps) => {
   const completed = task.subtasks.filter((subtask) => subtask.isCompleted === true).length;
   const isSubtasks = subtasks > 0;
 
-  const currentColumn = columns.find((column) => column.id === task.columnId);
+  const currentColumn = columns?.find((column) => column.id === task.columnId);
 
   return (
     <article onClick={(event) => event.stopPropagation()} className={styles.taskView}>
@@ -60,7 +60,7 @@ const TaskView = ({ task, columns }: TaskViewProps) => {
         </button>
         <div className={clsx(styles.dropdown, isOpen && styles.open)}>
           <div className={clsx(styles.dropdownInner, isOpen && styles.open)}>
-            {columns.map((column) => {
+            {columns?.map((column) => {
               return <button key={column.id}>{column.name}</button>;
             })}
           </div>

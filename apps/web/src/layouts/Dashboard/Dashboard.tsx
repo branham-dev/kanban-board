@@ -7,6 +7,7 @@ import type { RootState } from '@/app/store/appStore';
 import type { AuthUser } from '@/features/auth/types';
 import { useLogout } from '@/features/auth/hooks';
 import { useHydrate } from '@/features/auth/service';
+import { UserHome } from '@/features/dashboard/pages';
 
 const Dashboard = () => {
   const authUser: AuthUser | null = useAppSelector((state: RootState) => state.auth.user);
@@ -33,10 +34,11 @@ const Dashboard = () => {
       <Navbar />
       <div className={styles.outletWrapper}>
         {boardId === undefined ? (
-          <main>
-            <h1>Welcome, {authUser?.name || 'User'}!</h1>
-            <Button onClick={logout}>Logout</Button>
-          </main>
+          // <main>
+          //   <h1>Welcome, {authUser?.name || 'User'}!</h1>
+          //   <Button onClick={logout}>Logout</Button>
+          // </main>
+          <UserHome />
         ) : (
           <Outlet />
         )}

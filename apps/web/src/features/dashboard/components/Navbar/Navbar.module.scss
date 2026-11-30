@@ -51,6 +51,7 @@
   grid-template-rows: 0fr;
   transition: grid-template-rows 300ms ease;
   cursor: pointer;
+  padding: 0 0.75rem;
 
   &.active {
     grid-template-rows: 1fr;
@@ -59,12 +60,11 @@
   .dropdownInner {
     overflow: hidden;
     .title {
-      // border: 1px solid var(--color-surface-muted);
       font-size: 0.85rem;
       letter-spacing: 0.1em;
     }
     .boardLayout {
-      padding: 0.75rem 0.75rem;
+      padding: 0.75rem 0;
       color: var(--color-text-secondary);
       font-weight: 600;
     }

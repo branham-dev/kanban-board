@@ -11,6 +11,7 @@ import { LayoutList } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useModal } from '@/app/providers/modal';
 import ActionsView from '../ui/ActionsView/ActionsView';
+import ThemeSwitcher from '../ThemeSwitcher/ThemeSwitcher';
 
 type BoardNameProps = {
   children: React.ReactNode;
@@ -99,6 +100,7 @@ const Navbar = () => {
             <LayoutList color="#635fc7" size={24} strokeWidth={1.5} />
             <p className={styles.createBoard}>+ Create New Board</p>
           </BoardName>
+          <ThemeSwitcher />
         </div>
       </div>
     </nav>

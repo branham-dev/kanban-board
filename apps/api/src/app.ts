@@ -8,10 +8,14 @@ import { classifyError } from './shared/errors/classifyError';
 
 const app = new Hono();
 
+const allowedOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:5173')
+  ?.split(',')
+  .map((origin) => origin.trim());
+
 app.use(
   '*',
   cors({
-    origin: ['http://localhost:5173', 'https://software.branhamkaranja.com'],
+    origin: (origin) => (allowedOrigins.includes(origin) ? origin : ''),
     allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
     allowHeaders: ['Content-Type', 'Authorization'],
     credentials: true,

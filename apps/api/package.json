@@ -2,7 +2,7 @@
   "name": "api",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch src/dev-server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "lint": "eslint .",
@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.19.14",
+    "@kanban/shared": "workspace:*",
     "bcryptjs": "^3.0.3",
     "hono": "^4.12.18",
     "pg": "^8.20.0",

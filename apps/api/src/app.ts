@@ -5,26 +5,33 @@ import columnRoutes from '@/modules/columns/columns.routes';
 import { cors } from 'hono/cors';
 import { AppError } from './shared/errors/app.error';
 import { classifyError } from './shared/errors/classifyError';
+import { logger } from 'hono/logger';
 
 const app = new Hono();
+
+app.use('*', logger());
+
+const allowedOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:5173')
+  ?.split(',')
+  .map((origin) => origin.trim());
 
 app.use(
   '*',
   cors({
-    origin: ['http://localhost:5173', 'https://software.branhamkaranja.com'],
+    origin: (origin) => (allowedOrigins.includes(origin) ? origin : ''),
     allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
     allowHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
   }),
 );
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!');
+app.get('/api', (c) => {
+  return c.text('Hello Kanban!');
 });
 
-app.route('/auth', authRoute);
-app.route('/', boardRoute);
-app.route('/', columnRoutes);
+app.route('/api/auth', authRoute);
+app.route('/api', boardRoute);
+app.route('/api', columnRoutes);
 
 app.onError((error, c) => {
   console.log(error);

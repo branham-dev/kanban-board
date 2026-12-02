@@ -1,5 +1,6 @@
 export const narrowError = (error: unknown): string => {
   const ERROR_MESSAGE = 'An unknown error occured. Try again later.';
+  console.error(error);
 
   if (typeof error !== 'object' || error === undefined || error === null) {
     return ERROR_MESSAGE;

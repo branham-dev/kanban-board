@@ -2,14 +2,21 @@
   "name": "api",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch src/dev-server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node dist/dev-server.js",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "dotenv -e .env -- dbmate up",
+    "db:migrate:prod": "dotenv -e .env.prod -- dbmate up",
+    "db:status": "dotenv -e .env -- dbmate status",
+    "db:status:prod": "dotenv -e .env.prod -- dbmate status",
+    "db:rollback": "exec dotenv -e .env -- dbmate rollback",
+    "db:rollback:prod": "exec dotenv -e .env.prod -- dbmate rollback"
   },
   "dependencies": {
     "@hono/node-server": "^1.19.14",
+    "@kanban/shared": "workspace:*",
     "bcryptjs": "^3.0.3",
     "hono": "^4.12.18",
     "pg": "^8.20.0",
@@ -19,6 +26,7 @@
     "@types/node": "^20.11.17",
     "@types/pg": "^8.20.0",
     "dotenv": "^17.4.2",
+    "dotenv-cli": "^11.1.0",
     "tsx": "^4.7.1"
   }
 }

@@ -6,9 +6,10 @@
 
     "baseUrl": "src",
     "paths": {
-      "@/*": ["*"],
-      "@kanban/shared": ["../../../packages/shared/src"]
-    }
+      "@/*": ["*"]
+    },
+    "rootDir": "src",
+    "outDir": "dist"
   },
   "include": ["src"]
 }

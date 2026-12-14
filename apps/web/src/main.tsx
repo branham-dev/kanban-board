@@ -12,14 +12,17 @@ import { Provider } from 'react-redux';
 import { appStore } from '@/app/store/appStore';
 import { Toaster } from 'sonner';
 import { ModalProvider } from './app/providers/modal';
+import { ThemeProvider } from './app/providers/theme/ThemeProvider';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={appStore}>
-      <ModalProvider>
-        <Toaster position="top-center" richColors={true} />
-        <RouterProvider router={appRouter} />
-      </ModalProvider>
+      <ThemeProvider>
+        <ModalProvider>
+          <Toaster position="top-center" richColors={true} />
+          <RouterProvider router={appRouter} />
+        </ModalProvider>
+      </ThemeProvider>
     </Provider>
   </StrictMode>,
 );

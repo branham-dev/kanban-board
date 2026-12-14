@@ -1,0 +1,39 @@
+.themeSwitcher {
+  background-color: var(--color-surface-muted);
+  width: 100%;
+  height: 8vh;
+  margin-bottom: 0.75rem;
+  border-radius: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.switcher {
+  width: 48px;
+  height: 24px;
+  background-color: var(--color-primary);
+  border-radius: 50px;
+  position: relative;
+
+  .toggle {
+    display: block;
+    width: 18px;
+    height: 18px;
+    background-color: var(--color-surface);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 3px;
+    transition: transform 300ms ease-in-out;
+  }
+}
+
+.active {
+  .toggle {
+    // left: 3px;
+    transform: translate(24px, -50%);
+  }
+}

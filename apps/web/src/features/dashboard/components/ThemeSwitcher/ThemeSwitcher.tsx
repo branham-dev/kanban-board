@@ -1,15 +1,12 @@
 import styles from './ThemeSwitcher.module.scss';
 import LightTheme from '@/assets/icon-light-theme.svg';
 import DarkTheme from '@/assets/icon-dark-theme.svg';
-import { useState } from 'react';
 import clsx from 'clsx';
+import { useTheme } from '@/app/providers/theme/useTheme';
 
 const ThemeSwitcher = () => {
-  const [isDark, setIsDark] = useState(false);
-
-  const toggleTheme = () => {
-    setIsDark((prev) => !prev);
-  };
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
 
   return (
     <button
